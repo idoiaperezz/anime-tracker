@@ -1390,14 +1390,7 @@
       "Acción",
       "Aventura",
       "Sobrenatural"
-    ],
-    "emision": [
-      {
-        "anilistId": 210482,
-        "desde": 192
-      }
-    ],
-    "enEmision": true
+    ]
   },
   {
     "id": "cowboybebop",
