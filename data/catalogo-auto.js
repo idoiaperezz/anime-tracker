@@ -46,7 +46,7 @@
     "titulo": "One Piece",
     "descripcion": "Luffy y los Piratas del Sombrero de Paja en busca del One Piece, del arco «Romance Dawn» hasta «Elbaph».",
     "animeTotal": 1180,
-    "mangaTotal": 1200,
+    "mangaTotal": 1201,
     "enEmision": true,
     "temporadas": 1,
     "anilistId": 21,
