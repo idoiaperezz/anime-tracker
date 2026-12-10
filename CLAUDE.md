@@ -12,9 +12,10 @@ Web estática (GitHub Pages) para seguir por dónde vas en cada anime y su manga
 - `tarjetas/<id>.jpg`: imagen 16:9 de la tarjeta de la portada (ya no se generan nuevas).
 - `iconos/<id>.png`: icono de la pestaña del navegador (ya no se generan nuevos). Bleach y Black Clover usan `bleach-icon.png` y `blackclover-icon.png`.
 - `bleach.html` y `blackclover.html`: solo redirigen a `serie.html` para que sigan funcionando los enlaces de grupo antiguos.
-- `herramientas/`: `importar.mjs` (AniList + banners), `validar.mjs` (comprueba las fichas), `ranking.sql` (tablas de Supabase del ranking).
+- `herramientas/`: `importar.mjs` (AniList + banners), `validar.mjs` (comprueba las fichas), `ranking.sql` (tablas de Supabase del ranking, comentarios y amigos).
 - `ranking.html`: ranking de animes. Una nota 1-10 **por anime completo (nunca por temporada)**, que se pone en «Tu nota» de cada rastreador; el top se ordena por nota y los empates con ▲▼. Se comparte con `ranking.html?u=<usuario>` (lectura pública, sin cuenta). Tablas `perfiles` y `valoraciones` en Supabase.
 - `comparar.html?u=<amigo>`: te compara con un amigo por las notas del ranking (afinidad %, en qué coincidís, en qué discrepáis y qué os recomendáis). `?u=a&con=b` compara a dos personas. Solo usa `valoraciones` (lectura pública); el progreso de otros no se puede leer fuera de un grupo.
+- `amigos.html`: solicitudes de amistad por nombre de usuario (enviar, aceptar, rechazar, cancelar, quitar). Tabla `amistades` (`de`, `para`, `estado` pendiente/aceptada; solo la ven los dos). `amigos.html?u=<usuario>` es el enlace de amistad: deja el nombre listo para enviar la solicitud. La portada marca «👥 Amigos» con un punto si tienes solicitudes; comparar muestra tus amigos como atajos.
 
 ## Fichas (`data/<id>.js`)
 Formato de arco: `[nombre, anime desde, hasta, relleno 0/1, manga desde, manga hasta, (fin en la rejilla del manga si "manga hasta" es null)]`.

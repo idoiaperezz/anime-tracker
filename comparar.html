@@ -59,6 +59,10 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transfo
 .form input:focus { outline: none; border-color: var(--accent-2); }
 .msg { font-size: .85rem; color: #c4b5fd; }
 .msg:empty { display: none; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink); text-decoration: none; }
+.chip:hover, .chip.on { border-color: var(--accent-2); color: var(--accent-2); }
+.hint { font-size: .82rem; }
 .msg a, .panel a.link { color: var(--accent-2); }
 
 /* Afinidad */
@@ -119,6 +123,8 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transfo
       <input id="pickuser" maxlength="20" placeholder="nombre de usuario" autocomplete="off" aria-label="Nombre de usuario del amigo">
       <button class="btn" type="submit">Comparar</button>
     </form>
+    <div class="chips" id="amigos" hidden></div>
+    <p class="hint"><a class="link" href="amigos.html">👥 Añadir o ver amigos</a></p>
   </section>
 
   <p class="msg" id="msg"></p>
@@ -299,6 +305,25 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transfo
     if (v) location.href = "comparar.html?u=" + encodeURIComponent(v);
   });
 
+  // Tus amigos (tabla «amistades») como atajos para comparar; si la tabla no existe, no sale nada
+  async function amigosRapidos(actual) {
+    try {
+      var s = await sb.auth.getSession(), me = s.data.session.user.id;
+      var r = await sb.from("amistades").select("de,para").eq("estado", "aceptada").or("de.eq." + me + ",para.eq." + me);
+      if (r.error || !r.data || !r.data.length) return;
+      var ids = r.data.map(function (f) { return f.de === me ? f.para : f.de; });
+      var p = await sb.from("perfiles").select("usuario,nombre").in("user_id", ids);
+      if (p.error || !p.data || !p.data.length) return;
+      var box = $("amigos"); box.textContent = "";
+      p.data.sort(function (a, b) { return nombre(a).localeCompare(nombre(b), "es"); }).forEach(function (x) {
+        var a = document.createElement("a"); a.className = "chip" + (x.usuario === actual ? " on" : "");
+        a.href = "comparar.html?u=" + encodeURIComponent(x.usuario); a.textContent = nombre(x);
+        box.appendChild(a);
+      });
+      box.hidden = false;
+    } catch (e) {}
+  }
+
   async function iniciar() {
     var q = new URLSearchParams(location.search);
     var u = (q.get("u") || "").trim().toLowerCase();
@@ -331,6 +356,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transfo
       if (!mio.data) { msg('Primero elige tu nombre de usuario en <a href="ranking.html">tu ranking</a>.'); return; }
 
       $("pickbox").hidden = false;
+      amigosRapidos(u);
       if (!u) return;
       $("pickuser").value = u;
       if (u === mio.data.usuario) { msg("Ese eres tú 😄 Escribe el nombre de usuario de un amigo."); return; }

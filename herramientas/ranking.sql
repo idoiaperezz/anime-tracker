@@ -73,3 +73,43 @@ create policy "comentarios: escribir como yo" on public.comentarios_ranking for 
 drop policy if exists "comentarios: borrar los míos o los de mi ranking" on public.comentarios_ranking;
 create policy "comentarios: borrar los míos o los de mi ranking" on public.comentarios_ranking for delete
   using (auth.uid() = autor or auth.uid() = ranking);
+
+-- =====================================================================
+--  AMIGOS
+--  Una fila por pareja: «de» envía la solicitud a «para».
+--  estado: 'pendiente' hasta que «para» la acepta; entonces 'aceptada'.
+--  Solo las dos personas de la pareja pueden ver la fila.
+--  Rechazar, cancelar o quitar a un amigo = borrar la fila (cualquiera de los dos).
+-- =====================================================================
+
+create table if not exists public.amistades (
+  de         uuid not null references auth.users (id) on delete cascade,
+  para       uuid not null references auth.users (id) on delete cascade,
+  estado     text not null default 'pendiente' check (estado in ('pendiente', 'aceptada')),
+  created_at timestamptz not null default now(),
+  primary key (de, para),
+  check (de <> para)
+);
+-- Una sola fila por pareja, sea quien sea quien la envió
+create unique index if not exists amistades_pareja_idx on public.amistades (least(de, para), greatest(de, para));
+create index if not exists amistades_para_idx on public.amistades (para);
+
+alter table public.amistades enable row level security;
+
+drop policy if exists "amistades: ver las mías" on public.amistades;
+create policy "amistades: ver las mías" on public.amistades for select
+  using (auth.uid() = de or auth.uid() = para);
+drop policy if exists "amistades: enviar solicitud" on public.amistades;
+create policy "amistades: enviar solicitud" on public.amistades for insert
+  with check (auth.uid() = de and estado = 'pendiente'
+              and exists (select 1 from public.perfiles p where p.user_id = auth.uid()));
+drop policy if exists "amistades: aceptar las recibidas" on public.amistades;
+create policy "amistades: aceptar las recibidas" on public.amistades for update
+  using (auth.uid() = para) with check (auth.uid() = para and estado = 'aceptada');
+drop policy if exists "amistades: borrar las mías" on public.amistades;
+create policy "amistades: borrar las mías" on public.amistades for delete
+  using (auth.uid() = de or auth.uid() = para);
+
+-- Al aceptar solo se puede cambiar el estado (no quién envía ni quién recibe)
+revoke update on public.amistades from anon, authenticated;
+grant update (estado) on public.amistades to authenticated;

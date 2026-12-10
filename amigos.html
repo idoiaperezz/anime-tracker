@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070713'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%91%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #070713; --surface: #121228; --ink: #f2f1ff; --muted: #9c9bc2; --line: #2a2a4a;
+  --accent: #9b5cff; --accent-rgb: 155, 92, 255; --accent-deep: #5b21b6;
+  --accent-2: #22d3ee; --accent-2-rgb: 34, 211, 238;
+  --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --font-body: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body::before {
+  content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 22% 8%, rgba(var(--accent-rgb), .22), transparent 60%),
+    radial-gradient(900px 480px at 92% 20%, rgba(var(--accent-2-rgb), .14), transparent 55%);
+}
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  background: repeating-linear-gradient(135deg, rgba(var(--accent-rgb), .045) 0 1px, transparent 1px 36px), var(--bg);
+  padding: max(32px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 26px; }
+.back { justify-self: start; color: var(--muted); text-decoration: none; font-size: .85rem; }
+.back:hover { color: var(--accent-2); }
+.eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+h1 {
+  margin: 4px 0 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05;
+  background: linear-gradient(95deg, #fff 5%, var(--accent-2) 45%, var(--accent) 85%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.15rem; }
+.sub { margin: 6px 0 0; color: var(--muted); }
+.panel { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(18, 18, 40, .9); display: grid; gap: 12px; }
+.panel p { margin: 0; }
+.btn {
+  font: inherit; font-size: .88rem; font-weight: 700; min-height: 40px; padding: 8px 16px; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; color: #fff; background: linear-gradient(120deg, var(--accent-deep), var(--accent)); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+}
+.btn.ghost { background: rgba(255, 255, 255, .04); border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { border-color: rgba(var(--accent-rgb), .8); }
+.btn.small { min-height: 34px; padding: 5px 12px; font-size: .8rem; }
+.btn.danger:hover { border-color: rgba(248, 113, 113, .7); color: #fca5a5; }
+.btn:disabled { opacity: .5; cursor: default; }
+.form { display: flex; gap: 8px; flex-wrap: wrap; }
+.form input {
+  font: inherit; flex: 1; min-width: 180px; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink);
+}
+.form input:focus { outline: none; border-color: var(--accent-2); }
+.share { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.share code {
+  flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04); font-family: var(--font-mono); font-size: .8rem; overflow-wrap: anywhere;
+}
+.msg { font-size: .85rem; color: #c4b5fd; }
+.msg:empty { display: none; }
+.msg a { color: var(--accent-2); }
+.hint { font-size: .82rem; color: var(--muted); }
+
+.section { display: grid; gap: 10px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.item {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(18, 18, 40, .9);
+}
+.av {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 1.1rem; color: #fff; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+.who { min-width: 0; display: grid; gap: 0; }
+.who b { font-weight: 700; overflow-wrap: anywhere; }
+.who span { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.empty { color: var(--muted); font-size: .88rem; }
+@media (max-width: 560px) {
+  .item { grid-template-columns: auto 1fr; }
+  .acts { grid-column: 1 / -1; justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a mis animes</a>
+  <header>
+    <div class="eyebrow">👥 Amigos</div>
+    <h1>Mis amigos</h1>
+    <p class="sub">Envía solicitudes de amistad por nombre de usuario. Cuando la acepten, tendrás a mano su ranking y la comparación de gustos.</p>
+  </header>
+
+  <p class="msg" id="msg"></p>
+
+  <div id="main" hidden style="display:grid;gap:26px">
+    <!-- Enviar solicitud -->
+    <section class="panel">
+      <h2>➕ Añadir amigo</h2>
+      <p>Escribe su nombre de usuario (el de su enlace <code>ranking.html?u=…</code>):</p>
+      <form class="form" id="addform">
+        <input id="adduser" maxlength="20" placeholder="nombre de usuario" autocomplete="off" aria-label="Nombre de usuario del amigo">
+        <button class="btn" type="submit" id="addbtn">Enviar solicitud</button>
+      </form>
+      <p class="msg" id="addmsg"></p>
+      <p class="hint">O pásale tu enlace de amistad: al abrirlo le saldrá tu nombre listo para enviarte la solicitud.</p>
+      <div class="share"><code id="mylink"></code><button class="btn ghost" id="copy" type="button">Copiar enlace</button></div>
+    </section>
+
+    <section class="section" id="sec-recibidas" hidden>
+      <h2>📩 Solicitudes recibidas</h2>
+      <ul class="list" id="list-recibidas"></ul>
+    </section>
+
+    <section class="section">
+      <h2>👥 Mis amigos</h2>
+      <ul class="list" id="list-amigos"></ul>
+    </section>
+
+    <section class="section" id="sec-enviadas" hidden>
+      <h2>📤 Solicitudes enviadas</h2>
+      <ul class="list" id="list-enviadas"></ul>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var SUPABASE_URL = "https://ujsilpoaayexftxfngmv.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_zypNT8Z5qbNYTDQ9Gzxf_g_fN2rE6bK";
+  function $(id) { return document.getElementById(id); }
+  var sb = null;
+  try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) {}
+
+  var ME = null, YO = null;      // usuario de la sesión y su perfil
+  var FILAS = [], PERFILES = {}; // filas de «amistades» y perfiles de la otra persona
+
+  function msg(html) { $("msg").innerHTML = html || ""; }
+  function addmsg(t) { $("addmsg").textContent = t || ""; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hint(err) {
+    var m = String(err && err.message || err || "");
+    if (/amistades/i.test(m) && /relation|does not exist|schema cache|not find the table/i.test(m)) return "Falta crear la tabla de amigos en Supabase (ejecuta herramientas/ranking.sql en el SQL Editor).";
+    if (/relation|does not exist|schema cache|not find the table/i.test(m)) return "Falta crear las tablas en Supabase (ejecuta herramientas/ranking.sql en el SQL Editor).";
+    return m || "revisa la conexión";
+  }
+  function nombre(p) { return p ? (p.nombre || p.usuario) : "Alguien"; }
+  function otro(f) { return f.de === ME.id ? f.para : f.de; }
+
+  // Una fila de persona con sus botones
+  function persona(p, botones) {
+    var li = document.createElement("li"); li.className = "item";
+    var av = document.createElement("div"); av.className = "av"; av.textContent = nombre(p).charAt(0) || "?";
+    var who = document.createElement("div"); who.className = "who";
+    var b = document.createElement("b"); b.textContent = nombre(p);
+    var s = document.createElement("span"); s.textContent = p ? "@" + p.usuario : "";
+    who.appendChild(b); who.appendChild(s);
+    var acts = document.createElement("div"); acts.className = "acts";
+    botones.forEach(function (x) { acts.appendChild(x); });
+    li.appendChild(av); li.appendChild(who); li.appendChild(acts);
+    return li;
+  }
+  function enlace(texto, href, ghost) {
+    var a = document.createElement("a"); a.className = "btn small" + (ghost ? " ghost" : ""); a.href = href; a.textContent = texto; return a;
+  }
+  function boton(texto, fn, cls) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small " + (cls || ""); b.textContent = texto;
+    b.addEventListener("click", async function () { b.disabled = true; try { await fn(); } finally { b.disabled = false; } });
+    return b;
+  }
+  function pintar(ul, items, vacio) {
+    ul.textContent = "";
+    if (!items.length) { var li = document.createElement("li"); li.className = "empty"; li.textContent = vacio; ul.appendChild(li); return; }
+    items.forEach(function (x) { ul.appendChild(x); });
+  }
+
+  async function cargar() {
+    var r = await sb.from("amistades").select("de,para,estado,created_at").or("de.eq." + ME.id + ",para.eq." + ME.id);
+    if (r.error) throw r.error;
+    FILAS = r.data || [];
+    var ids = FILAS.map(otro).filter(function (id) { return !PERFILES[id]; });
+    if (ids.length) {
+      var p = await sb.from("perfiles").select("user_id,usuario,nombre").in("user_id", ids);
+      if (p.error) throw p.error;
+      (p.data || []).forEach(function (x) { PERFILES[x.user_id] = x; });
+    }
+    render();
+  }
+
+  function porNombre(a, b) { return nombre(PERFILES[otro(a)]).localeCompare(nombre(PERFILES[otro(b)]), "es"); }
+
+  function render() {
+    var recibidas = FILAS.filter(function (f) { return f.estado === "pendiente" && f.para === ME.id; }).sort(porNombre);
+    var enviadas = FILAS.filter(function (f) { return f.estado === "pendiente" && f.de === ME.id; }).sort(porNombre);
+    var amigos = FILAS.filter(function (f) { return f.estado === "aceptada"; }).sort(porNombre);
+
+    $("sec-recibidas").hidden = !recibidas.length;
+    pintar($("list-recibidas"), recibidas.map(function (f) {
+      var p = PERFILES[f.de];
+      return persona(p, [
+        boton("Aceptar", function () { return aceptar(f); }),
+        boton("Rechazar", function () { return borrar(f); }, "ghost danger")
+      ]);
+    }), "");
+
+    pintar($("list-amigos"), amigos.map(function (f) {
+      var p = PERFILES[otro(f)], bs = [];
+      if (p) {
+        bs.push(enlace("🏆 Ranking", "ranking.html?u=" + encodeURIComponent(p.usuario), true));
+        bs.push(enlace("🤝 Comparar", "comparar.html?u=" + encodeURIComponent(p.usuario)));
+      }
+      bs.push(boton("Quitar", function () {
+        if (!confirm("¿Quitar a " + nombre(p) + " de tus amigos?")) return;
+        return borrar(f);
+      }, "ghost danger"));
+      return persona(p, bs);
+    }), "Todavía no tienes amigos añadidos. Envía una solicitud arriba o pásales tu enlace.");
+
+    $("sec-enviadas").hidden = !enviadas.length;
+    pintar($("list-enviadas"), enviadas.map(function (f) {
+      return persona(PERFILES[f.para], [boton("Cancelar", function () { return borrar(f); }, "ghost danger")]);
+    }), "");
+  }
+
+  async function aceptar(f) {
+    var r = await sb.from("amistades").update({ estado: "aceptada" }).eq("de", f.de).eq("para", f.para);
+    if (r.error) { msg("No se pudo aceptar: " + esc(hint(r.error))); return; }
+    f.estado = "aceptada"; render();
+  }
+  async function borrar(f) {
+    var r = await sb.from("amistades").delete().eq("de", f.de).eq("para", f.para);
+    if (r.error) { msg("No se pudo borrar: " + esc(hint(r.error))); return; }
+    FILAS = FILAS.filter(function (x) { return x !== f; }); render();
+  }
+
+  async function enviar(u) {
+    addmsg("");
+    u = u.trim().toLowerCase().replace(/^.*[?&]u=/, "").replace(/^@/, "");
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) { addmsg("Escribe un nombre de usuario válido (3-20 letras minúsculas, números o _)."); return; }
+    if (u === YO.usuario) { addmsg("Ese eres tú 😄 Escribe el nombre de usuario de un amigo."); return; }
+    var p = await sb.from("perfiles").select("user_id,usuario,nombre").eq("usuario", u).maybeSingle();
+    if (p.error) { addmsg("No se pudo buscar: " + hint(p.error)); return; }
+    if (!p.data) { addmsg("No hay nadie con el nombre de usuario «" + u + "»."); return; }
+    PERFILES[p.data.user_id] = p.data;
+    await cargar();
+    var ya = FILAS.filter(function (f) { return otro(f) === p.data.user_id; })[0];
+    if (ya) {
+      if (ya.estado === "aceptada") addmsg("Ya sois amigos.");
+      else if (ya.de === ME.id) addmsg("Ya le enviaste una solicitud a " + nombre(p.data) + ". Falta que la acepte.");
+      else { await aceptar(ya); addmsg(nombre(p.data) + " ya te había enviado una solicitud: ahora sois amigos 🎉"); }
+      return;
+    }
+    var r = await sb.from("amistades").insert({ de: ME.id, para: p.data.user_id });
+    if (r.error) { addmsg("No se pudo enviar: " + hint(r.error)); return; }
+    $("adduser").value = "";
+    addmsg("Solicitud enviada a " + nombre(p.data) + ". Le saldrá al entrar en «Amigos».");
+    await cargar();
+  }
+
+  $("addform").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    $("addbtn").disabled = true;
+    try { await enviar($("adduser").value); } catch (err) { addmsg("No se pudo enviar: " + hint(err)); }
+    $("addbtn").disabled = false;
+  });
+
+  $("copy").addEventListener("click", function () {
+    var t = $("mylink").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      $("copy").textContent = "¡Copiado!"; setTimeout(function () { $("copy").textContent = "Copiar enlace"; }, 1500);
+    }).catch(function () { prompt("Copia el enlace:", t); });
+  });
+
+  // Al volver a la pestaña, mira si hay solicitudes nuevas
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && ME && YO) cargar().catch(function () {});
+  });
+
+  async function iniciar() {
+    var u = (new URLSearchParams(location.search).get("u") || "").trim().toLowerCase();
+    if (!sb) { msg("No se pudo conectar con el servidor."); return; }
+    try {
+      var s = await sb.auth.getSession();
+      var user = s.data && s.data.session && s.data.session.user;
+      if (user && !user.is_anonymous && user.email) ME = user;
+    } catch (e) {}
+    if (!ME) {
+      var next = "amigos.html" + (/^[a-z0-9_]{3,20}$/.test(u) ? "?u=" + u : "");
+      msg('Para añadir amigos, <a href="index.html?next=' + encodeURIComponent(next) + '">inicia sesión o crea una cuenta</a>.');
+      return;
+    }
+    try {
+      var mio = await sb.from("perfiles").select("user_id,usuario,nombre").eq("user_id", ME.id).maybeSingle();
+      if (mio.error) throw mio.error;
+      if (!mio.data) { msg('Primero elige tu nombre de usuario en <a href="ranking.html">tu ranking</a>: es con el que te encuentran tus amigos.'); return; }
+      YO = mio.data;
+      $("mylink").textContent = location.origin + location.pathname.replace(/[^/]*$/, "") + "amigos.html?u=" + encodeURIComponent(YO.usuario);
+      $("main").hidden = false;
+      await cargar();
+      if (u && u !== YO.usuario) {
+        $("adduser").value = u;
+        var ya = FILAS.filter(function (f) { var p = PERFILES[otro(f)]; return p && p.usuario === u; })[0];
+        if (!ya) addmsg("Pulsa «Enviar solicitud» para pedirle amistad a @" + u + ".");
+        else if (ya.estado === "aceptada") addmsg("@" + u + " ya es tu amigo.");
+        else if (ya.de === ME.id) addmsg("Ya le enviaste una solicitud a @" + u + ".");
+        else addmsg("@" + u + " te ha enviado una solicitud: acéptala abajo.");
+      }
+    } catch (e) {
+      msg("No se pudieron cargar tus amigos: " + esc(hint(e)));
+    }
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>

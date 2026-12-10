@@ -68,6 +68,7 @@ header { position: relative; z-index: 10; display: grid; gap: 10px; animation: r
 }
 .rank-link:hover { border-color: rgba(var(--accent-rgb), .8); }
 .cmp-link { margin-left: 0; }
+.rank-link .dot { width: 8px; height: 8px; margin-left: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
 .acct { position: relative; z-index: 30; }
 .acct-chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -358,6 +359,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: .72rem; l
       <span class="eyebrow">Anime · Manga · Progreso</span>
       <a class="rank-link" href="ranking.html">🏆 Mi ranking</a>
       <a class="rank-link cmp-link" href="comparar.html">🤝 Comparar</a>
+      <a class="rank-link cmp-link" href="amigos.html" id="amigoslink">👥 Amigos<i class="dot" id="amigosdot" hidden title="Tienes solicitudes de amistad"></i></a>
       <div class="acct" id="account" hidden>
         <button type="button" class="acct-chip" id="achip" aria-expanded="false" aria-controls="apop">
           <i class="acct-av" id="aav" aria-hidden="true"></i><span id="alabel">Iniciar sesión</span>
@@ -744,7 +746,7 @@ renderSeries(null);
   // Solo se aceptan páginas de esta misma web.
   var NEXT = (function () {
     var n = new URLSearchParams(location.search).get("next") || "";
-    return /^[\w-]+\.html(\?g=[A-Z0-9]{1,6})?$/.test(n) || /^serie\.html\?id=[a-z0-9-]{1,40}(&g=[A-Z0-9]{1,6})?$/.test(n) || /^(ranking|comparar)\.html\?u=[a-z0-9_]{3,20}$/.test(n) ? n : "";
+    return /^[\w-]+\.html(\?g=[A-Z0-9]{1,6})?$/.test(n) || /^serie\.html\?id=[a-z0-9-]{1,40}(&g=[A-Z0-9]{1,6})?$/.test(n) || /^(ranking|comparar|amigos)\.html\?u=[a-z0-9_]{3,20}$/.test(n) ? n : "";
   })();
 
   function isRealUser(u) { return !!(u && !u.is_anonymous && u.email); }
@@ -797,9 +799,21 @@ renderSeries(null);
     } catch (e) {}
   }
 
+  // Punto en «Amigos» si alguien te ha enviado una solicitud
+  async function avisoAmigos() {
+    var dot = $("amigosdot");
+    dot.hidden = true;
+    if (!account) return;
+    try {
+      var r = await sb.from("amistades").select("de").eq("para", account.id).eq("estado", "pendiente").limit(1);
+      dot.hidden = !(r.data && r.data.length);
+    } catch (e) {}
+  }
+
   function signedIn(u) {
     account = u; resetMode = 0;
     cargarValoraciones();
+    avisoAmigos();
     $("apass").value = $("acode").value = $("anewpass").value = "";
     renderSeries(cloudOf(u));
     openPop(false);
@@ -830,6 +844,7 @@ renderSeries(null);
     try { await sb.auth.signOut(); } catch (e) {}
     account = null; amsg = ""; abusy = false;
     VALS.mias = null;
+    avisoAmigos();
     renderSeries(null); openPop(false); render();
   }
 
@@ -924,6 +939,7 @@ renderSeries(null);
       }
     } catch (e) {}
     cargarValoraciones();
+    avisoAmigos();
     if (NEXT && account && !resetMode) { location.href = NEXT; return; }
     if (NEXT && !account && !amsg) amsg = "Para unirte al grupo de tu amigo, crea una cuenta o entra con la tuya. Después volverás a Bleach.";
     render();
