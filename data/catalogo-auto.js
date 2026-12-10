@@ -46,7 +46,7 @@
     "titulo": "One Piece",
     "descripcion": "Luffy y los Piratas del Sombrero de Paja en busca del One Piece, del arco «Romance Dawn» hasta «Elbaph».",
     "animeTotal": 1180,
-    "mangaTotal": 1199,
+    "mangaTotal": 1201,
     "enEmision": true,
     "temporadas": 1,
     "anilistId": 21,
@@ -1365,7 +1365,7 @@
     "id": "jojosbizarreadventuretv",
     "titulo": "JoJo's Bizarre Adventure",
     "descripcion": "La saga de la familia Joestar a lo largo de las generaciones, de Phantom Blood hasta Steel Ball Run.",
-    "animeTotal": 199,
+    "animeTotal": 202,
     "mangaTotal": 999,
     "temporadas": 1,
     "anilistId": 14719,
@@ -1390,14 +1390,7 @@
       "Acción",
       "Aventura",
       "Sobrenatural"
-    ],
-    "emision": [
-      {
-        "anilistId": 210482,
-        "desde": 192
-      }
-    ],
-    "enEmision": true
+    ]
   },
   {
     "id": "cowboybebop",
