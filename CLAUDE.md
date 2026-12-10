@@ -14,6 +14,7 @@ Web estática (GitHub Pages) para seguir por dónde vas en cada anime y su manga
 - `bleach.html` y `blackclover.html`: solo redirigen a `serie.html` para que sigan funcionando los enlaces de grupo antiguos.
 - `herramientas/`: `importar.mjs` (AniList + banners), `validar.mjs` (comprueba las fichas), `ranking.sql` (tablas de Supabase del ranking).
 - `ranking.html`: ranking de animes. Una nota 1-10 **por anime completo (nunca por temporada)**, que se pone en «Tu nota» de cada rastreador; el top se ordena por nota y los empates con ▲▼. Se comparte con `ranking.html?u=<usuario>` (lectura pública, sin cuenta). Tablas `perfiles` y `valoraciones` en Supabase.
+- `comparar.html?u=<amigo>`: te compara con un amigo por las notas del ranking (afinidad %, en qué coincidís, en qué discrepáis y qué os recomendáis). `?u=a&con=b` compara a dos personas. Solo usa `valoraciones` (lectura pública); el progreso de otros no se puede leer fuera de un grupo.
 
 ## Fichas (`data/<id>.js`)
 Formato de arco: `[nombre, anime desde, hasta, relleno 0/1, manga desde, manga hasta, (fin en la rejilla del manga si "manga hasta" es null)]`.
