@@ -134,6 +134,13 @@ h1 {
     <p>Pásale este enlace a tus amigos para que vean tu ranking (no necesitan cuenta):</p>
     <div class="share"><code id="sharelink"></code><button class="btn" id="copy" type="button">Copiar enlace</button></div>
     <p class="msg">Pon o cambia notas desde la página de cada anime («Tu nota»). Si dos animes tienen la misma nota, ordénalos aquí con ▲ ▼.</p>
+    <p><a class="btn ghost" href="comparar.html">🤝 Compararme con un amigo</a></p>
+  </section>
+
+  <!-- Ranking de otra persona: compararte con ella -->
+  <section class="panel" id="cmpbox" hidden>
+    <p>¿Cuánto se parecen vuestros gustos? Mira en qué coincidís, en qué no y qué os podéis recomendar.</p>
+    <p><a class="btn" id="cmplink" href="comparar.html">🤝 Compararme con esta persona</a></p>
   </section>
 
   <!-- Elegir nombre de usuario (la primera vez) -->
@@ -393,6 +400,11 @@ h1 {
         $("titulo").textContent = "Ranking de " + (PERFIL.nombre || PERFIL.usuario);
         document.title = "Ranking de " + (PERFIL.nombre || PERFIL.usuario);
         if (EDITABLE) mostrarCompartir();
+        else {
+          $("cmplink").href = "comparar.html?u=" + encodeURIComponent(PERFIL.usuario);
+          $("cmplink").textContent = "🤝 Compararme con " + (PERFIL.nombre || PERFIL.usuario);
+          $("cmpbox").hidden = false;
+        }
         ROWS = await cargarDe(PERFIL.user_id);
         render();
         prepararComentarios();

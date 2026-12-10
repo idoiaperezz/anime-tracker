@@ -67,6 +67,7 @@ header { position: relative; z-index: 10; display: grid; gap: 10px; animation: r
   transition: border-color .2s ease;
 }
 .rank-link:hover { border-color: rgba(var(--accent-rgb), .8); }
+.cmp-link { margin-left: 0; }
 .acct { position: relative; z-index: 30; }
 .acct-chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -356,6 +357,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: .72rem; l
     <div class="topbar">
       <span class="eyebrow">Anime · Manga · Progreso</span>
       <a class="rank-link" href="ranking.html">🏆 Mi ranking</a>
+      <a class="rank-link cmp-link" href="comparar.html">🤝 Comparar</a>
       <div class="acct" id="account" hidden>
         <button type="button" class="acct-chip" id="achip" aria-expanded="false" aria-controls="apop">
           <i class="acct-av" id="aav" aria-hidden="true"></i><span id="alabel">Iniciar sesión</span>
@@ -742,7 +744,7 @@ renderSeries(null);
   // Solo se aceptan páginas de esta misma web.
   var NEXT = (function () {
     var n = new URLSearchParams(location.search).get("next") || "";
-    return /^[\w-]+\.html(\?g=[A-Z0-9]{1,6})?$/.test(n) || /^serie\.html\?id=[a-z0-9-]{1,40}(&g=[A-Z0-9]{1,6})?$/.test(n) || /^ranking\.html\?u=[a-z0-9_]{3,20}$/.test(n) ? n : "";
+    return /^[\w-]+\.html(\?g=[A-Z0-9]{1,6})?$/.test(n) || /^serie\.html\?id=[a-z0-9-]{1,40}(&g=[A-Z0-9]{1,6})?$/.test(n) || /^(ranking|comparar)\.html\?u=[a-z0-9_]{3,20}$/.test(n) ? n : "";
   })();
 
   function isRealUser(u) { return !!(u && !u.is_anonymous && u.email); }

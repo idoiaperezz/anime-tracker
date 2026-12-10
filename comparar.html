@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparar con un amigo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070713'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A4%9D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #070713; --surface: #121228; --ink: #f2f1ff; --muted: #9c9bc2; --line: #2a2a4a;
+  --accent: #9b5cff; --accent-rgb: 155, 92, 255; --accent-deep: #5b21b6;
+  --accent-2: #22d3ee; --accent-2-rgb: 34, 211, 238;
+  --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --font-body: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body::before {
+  content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 22% 8%, rgba(var(--accent-rgb), .22), transparent 60%),
+    radial-gradient(900px 480px at 92% 20%, rgba(var(--accent-2-rgb), .14), transparent 55%);
+}
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  background: repeating-linear-gradient(135deg, rgba(var(--accent-rgb), .045) 0 1px, transparent 1px 36px), var(--bg);
+  padding: max(32px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 26px; }
+.back { justify-self: start; color: var(--muted); text-decoration: none; font-size: .85rem; }
+.back:hover { color: var(--accent-2); }
+.eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+h1 {
+  margin: 4px 0 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05;
+  background: linear-gradient(95deg, #fff 5%, var(--accent-2) 45%, var(--accent) 85%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.15rem; }
+.sub { margin: 6px 0 0; color: var(--muted); }
+.panel { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(18, 18, 40, .9); display: grid; gap: 12px; }
+.panel p { margin: 0; }
+.btn {
+  font: inherit; font-size: .88rem; font-weight: 700; min-height: 40px; padding: 8px 16px; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; color: #fff; background: linear-gradient(120deg, var(--accent-deep), var(--accent)); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:disabled { opacity: .5; cursor: default; }
+.form { display: flex; gap: 8px; flex-wrap: wrap; }
+.form input {
+  font: inherit; flex: 1; min-width: 180px; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink);
+}
+.form input:focus { outline: none; border-color: var(--accent-2); }
+.msg { font-size: .85rem; color: #c4b5fd; }
+.msg:empty { display: none; }
+.msg a, .panel a.link { color: var(--accent-2); }
+
+/* Afinidad */
+.affinity { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.pct {
+  font-family: var(--font-display); font-size: clamp(2.6rem, 10vw, 4rem); line-height: 1;
+  background: linear-gradient(95deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.affinity b { font-size: 1.05rem; }
+.affinity .facts { display: grid; gap: 2px; color: var(--muted); font-size: .88rem; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; grid-column: 1 / -1; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+
+/* Listas */
+.section { display: grid; gap: 10px; }
+.section > p { margin: 0; color: var(--muted); font-size: .88rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.item {
+  display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: center;
+  padding: 10px 14px 10px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(18, 18, 40, .9);
+}
+.thumb { width: 120px; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; background: #0b0b1c; display: block; }
+.info { min-width: 0; display: grid; gap: 2px; }
+.info a { color: inherit; text-decoration: none; }
+.info a:hover b { color: var(--accent-2); }
+.info b { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1rem; line-height: 1.15; overflow-wrap: anywhere; }
+.info span { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.notes { display: flex; gap: 14px; align-items: center; }
+.note { display: grid; justify-items: center; gap: 0; min-width: 44px; }
+.note small { font-family: var(--font-mono); font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note strong { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+.note.me strong { color: var(--accent-2); }
+.note.them strong { color: #c4b5fd; }
+.diff { font-family: var(--font-mono); font-size: .75rem; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.diff.same { border-color: rgba(74, 222, 128, .5); color: #86efac; }
+.diff.far { border-color: rgba(248, 113, 113, .5); color: #fca5a5; }
+.empty { color: var(--muted); font-size: .88rem; }
+@media (max-width: 560px) {
+  .item { grid-template-columns: 84px 1fr; }
+  .thumb { width: 84px; }
+  .notes { grid-column: 1 / -1; justify-content: flex-end; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a mis animes</a>
+  <header>
+    <div class="eyebrow">🤝 Comparar</div>
+    <h1 id="titulo">Compárate con un amigo</h1>
+    <p class="sub" id="sub">Compara vuestras notas de anime: en qué coincidís, en qué no y qué os podéis recomendar.</p>
+  </header>
+
+  <!-- Elegir con quién comparar -->
+  <section class="panel" id="pickbox" hidden>
+    <p>Escribe el nombre de usuario de tu amigo (el que sale en su enlace <code>ranking.html?u=…</code>):</p>
+    <form class="form" id="pickform">
+      <input id="pickuser" maxlength="20" placeholder="nombre de usuario" autocomplete="off" aria-label="Nombre de usuario del amigo">
+      <button class="btn" type="submit">Comparar</button>
+    </form>
+  </section>
+
+  <p class="msg" id="msg"></p>
+
+  <div id="result" hidden style="display:grid;gap:26px">
+    <section class="panel affinity" id="affinity"></section>
+
+    <section class="section" id="sec-coinciden">
+      <h2>🤝 En lo que coincidís</h2>
+      <ol class="list" id="list-coinciden"></ol>
+    </section>
+
+    <section class="section" id="sec-discrepan">
+      <h2>⚔️ Donde más discrepáis</h2>
+      <ol class="list" id="list-discrepan"></ol>
+    </section>
+
+    <section class="section" id="sec-para-a">
+      <h2 id="h-para-a"></h2>
+      <p id="p-para-a"></p>
+      <ol class="list" id="list-para-a"></ol>
+    </section>
+
+    <section class="section" id="sec-para-b">
+      <h2 id="h-para-b"></h2>
+      <p id="p-para-b"></p>
+      <ol class="list" id="list-para-b"></ol>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+  window.NOCACHE = "?t=" + Math.floor(Date.now() / 60000);
+  document.write('<script src="data/catalogo.js' + NOCACHE + '"><\/script>');
+  document.write('<script src="data/catalogo-auto.js' + NOCACHE + '"><\/script>');
+</script>
+<script>
+(function () {
+  var SUPABASE_URL = "https://ujsilpoaayexftxfngmv.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_zypNT8Z5qbNYTDQ9Gzxf_g_fN2rE6bK";
+  function $(id) { return document.getElementById(id); }
+  var SERIES = {};
+  (window.CATALOGO || []).forEach(function (s) { SERIES[s.id] = s; });
+  var VER = window.VERSION_IMAGENES ? "?v=" + encodeURIComponent(window.VERSION_IMAGENES) : "";
+  var sb = null;
+  try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) {}
+
+  var MAX_LISTA = 8;   // animes por lista
+  var BUENA = 7;       // nota mínima para recomendar
+
+  function msg(html) { $("msg").innerHTML = html || ""; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hint(err) {
+    var m = String(err && err.message || err || "");
+    if (/relation|does not exist|schema cache|not find the table/i.test(m)) return "Falta crear las tablas del ranking en Supabase (perfiles y valoraciones).";
+    return m || "revisa la conexión";
+  }
+  function nombre(p) { return p.nombre || p.usuario; }
+
+  async function perfilPorUsuario(u) {
+    var r = await sb.from("perfiles").select("user_id,usuario,nombre").eq("usuario", u).maybeSingle();
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function notasDe(userId) {
+    var r = await sb.from("valoraciones").select("serie,nota").eq("user_id", userId);
+    if (r.error) throw r.error;
+    var m = {};
+    (r.data || []).forEach(function (x) { if (SERIES[x.serie]) m[x.serie] = x.nota; });
+    return m;
+  }
+
+  // Una fila: imagen, título y las notas que haya
+  function fila(id, notas, extra) {
+    var s = SERIES[id];
+    var li = document.createElement("li"); li.className = "item";
+    var img = document.createElement("img"); img.className = "thumb"; img.alt = ""; img.loading = "lazy";
+    var srcs = [(s.tarjeta || "tarjetas/" + s.id + ".jpg") + VER, (s.banner || "banners/" + s.id + ".jpg") + VER];
+    img.onerror = function () { srcs.shift(); if (srcs.length) img.src = srcs[0]; else img.style.visibility = "hidden"; };
+    img.src = srcs[0];
+    var info = document.createElement("div"); info.className = "info";
+    var a = document.createElement("a"); a.href = "serie.html?id=" + encodeURIComponent(s.id);
+    var b = document.createElement("b"); b.textContent = s.titulo; a.appendChild(b); info.appendChild(a);
+    if (s.generos && s.generos.length) { var g = document.createElement("span"); g.textContent = s.generos.slice(0, 3).join(" · "); info.appendChild(g); }
+    var right = document.createElement("div"); right.className = "notes";
+    notas.forEach(function (n) {
+      var d = document.createElement("div"); d.className = "note " + n.cls;
+      var sm = document.createElement("small"); sm.textContent = n.quien;
+      var st = document.createElement("strong"); st.textContent = n.valor;
+      d.appendChild(sm); d.appendChild(st); right.appendChild(d);
+    });
+    if (extra) right.appendChild(extra);
+    li.appendChild(img); li.appendChild(info); li.appendChild(right);
+    return li;
+  }
+
+  function pintarLista(ul, items, vacio) {
+    ul.textContent = "";
+    if (!items.length) { var p = document.createElement("li"); p.className = "empty"; p.textContent = vacio; ul.appendChild(p); return; }
+    items.forEach(function (li) { ul.appendChild(li); });
+  }
+
+  function titulo(id) { return SERIES[id].titulo; }
+
+  function comparar(A, B, nA, nB, aEsYo) {
+    var quienA = aEsYo ? "Tú" : nombre(A), quienB = nombre(B);
+    $("titulo").textContent = (aEsYo ? "Tú" : nombre(A)) + " vs " + nombre(B);
+    document.title = quienA + " vs " + quienB + " · Comparar";
+    $("sub").innerHTML = 'Rankings: <a class="link" style="color:var(--accent-2)" href="ranking.html?u=' + encodeURIComponent(A.usuario) + '">' + esc(nombre(A)) +
+      '</a> · <a class="link" style="color:var(--accent-2)" href="ranking.html?u=' + encodeURIComponent(B.usuario) + '">' + esc(nombre(B)) + '</a>';
+
+    var comunes = Object.keys(nA).filter(function (id) { return nB[id] != null; });
+    var soloA = Object.keys(nA).filter(function (id) { return nB[id] == null; });
+    var soloB = Object.keys(nB).filter(function (id) { return nA[id] == null; });
+
+    // Afinidad: 100 % si ponéis las mismas notas; baja según la diferencia media (máximo 9 puntos)
+    var aff = $("affinity"); aff.textContent = "";
+    var pct = document.createElement("div"); pct.className = "pct";
+    var facts = document.createElement("div"); facts.className = "facts";
+    if (comunes.length) {
+      var dif = comunes.reduce(function (t, id) { return t + Math.abs(nA[id] - nB[id]); }, 0) / comunes.length;
+      var afinidad = Math.round(100 - dif / 9 * 100);
+      pct.textContent = afinidad + "%";
+      var frase = afinidad >= 90 ? "¡Almas gemelas del anime!" : afinidad >= 75 ? "Tenéis gustos muy parecidos" : afinidad >= 60 ? "Os entendéis bastante" : afinidad >= 40 ? "Algún que otro debate" : "Gustos opuestos: debate asegurado";
+      facts.innerHTML = "<b>" + esc(frase) + "</b><span>" + comunes.length + (comunes.length === 1 ? " anime puntuado por los dos" : " animes puntuados por los dos") +
+        " · diferencia media de " + dif.toFixed(1).replace(".", ",") + " puntos</span>";
+      var bar = document.createElement("div"); bar.className = "bar"; var fill = document.createElement("i"); fill.style.width = Math.max(afinidad, 2) + "%"; bar.appendChild(fill);
+      aff.appendChild(pct); aff.appendChild(facts); aff.appendChild(bar);
+    } else {
+      pct.textContent = "?";
+      facts.innerHTML = "<b>Todavía no tenéis ningún anime en común</b><span>Cuando los dos pongáis nota a un mismo anime, aquí saldrá vuestra afinidad.</span>";
+      aff.appendChild(pct); aff.appendChild(facts);
+    }
+
+    function notasDeAmbos(id) {
+      return [{ cls: "me", quien: quienA, valor: nA[id] }, { cls: "them", quien: quienB, valor: nB[id] }];
+    }
+    function chip(id) {
+      var d = Math.abs(nA[id] - nB[id]);
+      var c = document.createElement("span"); c.className = "diff" + (d === 0 ? " same" : d >= 3 ? " far" : "");
+      c.textContent = d === 0 ? "igual" : "±" + d;
+      return c;
+    }
+    function porTitulo(a, b) { return titulo(a).localeCompare(titulo(b), "es"); }
+
+    // Coincidís: diferencia de 0 o 1, primero los que más os gustan
+    var coinciden = comunes.filter(function (id) { return Math.abs(nA[id] - nB[id]) <= 1; })
+      .sort(function (a, b) { return (nA[b] + nB[b]) - (nA[a] + nB[a]) || porTitulo(a, b); }).slice(0, MAX_LISTA);
+    pintarLista($("list-coinciden"), coinciden.map(function (id) { return fila(id, notasDeAmbos(id), chip(id)); }),
+      comunes.length ? "Ningún anime con la misma nota (o casi)." : "Aún no hay animes en común.");
+
+    // Discrepáis: diferencia de 2 o más, de mayor a menor
+    var discrepan = comunes.filter(function (id) { return Math.abs(nA[id] - nB[id]) >= 2; })
+      .sort(function (a, b) { return Math.abs(nA[b] - nB[b]) - Math.abs(nA[a] - nB[a]) || porTitulo(a, b); }).slice(0, MAX_LISTA);
+    pintarLista($("list-discrepan"), discrepan.map(function (id) { return fila(id, notasDeAmbos(id), chip(id)); }),
+      comunes.length ? "¡Ningún desacuerdo grande!" : "Aún no hay animes en común.");
+
+    // Recomendaciones: lo que uno ha puntuado bien y el otro no ha puntuado
+    function recomendar(notas, solo) {
+      return solo.filter(function (id) { return notas[id] >= BUENA; })
+        .sort(function (a, b) { return notas[b] - notas[a] || porTitulo(a, b); }).slice(0, MAX_LISTA);
+    }
+    var paraA = recomendar(nB, soloB), paraB = recomendar(nA, soloA);
+    $("h-para-a").textContent = aEsYo ? "💡 " + quienB + " te recomienda" : "💡 " + quienB + " le recomienda a " + quienA;
+    $("p-para-a").textContent = "Animes a los que " + quienB + " ha puesto " + BUENA + " o más y " + (aEsYo ? "tú aún no has puntuado." : quienA + " aún no ha puntuado.");
+    pintarLista($("list-para-a"), paraA.map(function (id) { return fila(id, [{ cls: "them", quien: quienB, valor: nB[id] }]); }), "Nada nuevo por aquí.");
+    $("h-para-b").textContent = aEsYo ? "🎁 Tú le recomiendas a " + quienB : "🎁 " + quienA + " le recomienda a " + quienB;
+    $("p-para-b").textContent = "Animes a los que " + (aEsYo ? "tú has puesto " : quienA + " ha puesto ") + BUENA + " o más y " + quienB + " aún no ha puntuado.";
+    pintarLista($("list-para-b"), paraB.map(function (id) { return fila(id, [{ cls: "me", quien: quienA, valor: nA[id] }]); }), "Nada nuevo por aquí.");
+
+    $("result").hidden = false;
+  }
+
+  $("pickform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("pickuser").value.trim().toLowerCase().replace(/^.*[?&]u=/, "");
+    if (v) location.href = "comparar.html?u=" + encodeURIComponent(v);
+  });
+
+  async function iniciar() {
+    var q = new URLSearchParams(location.search);
+    var u = (q.get("u") || "").trim().toLowerCase();
+    var con = (q.get("con") || "").trim().toLowerCase();   // opcional: comparar a dos personas entre sí
+    if (!sb) { msg("No se pudo conectar con el servidor."); return; }
+
+    var ME = null;
+    try {
+      var s = await sb.auth.getSession();
+      var user = s.data && s.data.session && s.data.session.user;
+      if (user && !user.is_anonymous && user.email) ME = user;
+    } catch (e) {}
+
+    try {
+      // Comparar a dos personas cualesquiera: comparar.html?u=a&con=b
+      if (u && con) {
+        var pa = await perfilPorUsuario(u), pb = await perfilPorUsuario(con);
+        if (!pa || !pb) { msg("No existe el usuario «" + esc(!pa ? u : con) + "»."); $("pickbox").hidden = false; return; }
+        var esYo = !!(ME && ME.id === pa.user_id);
+        comparar(pa, pb, await notasDe(pa.user_id), await notasDe(pb.user_id), esYo);
+        return;
+      }
+
+      if (!ME) {
+        msg('Para compararte con alguien, <a href="index.html?next=' + encodeURIComponent(location.pathname.split("/").pop() + location.search) + '">inicia sesión</a>.');
+        return;
+      }
+      var mio = await sb.from("perfiles").select("user_id,usuario,nombre").eq("user_id", ME.id).maybeSingle();
+      if (mio.error) throw mio.error;
+      if (!mio.data) { msg('Primero elige tu nombre de usuario en <a href="ranking.html">tu ranking</a>.'); return; }
+
+      $("pickbox").hidden = false;
+      if (!u) return;
+      $("pickuser").value = u;
+      if (u === mio.data.usuario) { msg("Ese eres tú 😄 Escribe el nombre de usuario de un amigo."); return; }
+      var amigo = await perfilPorUsuario(u);
+      if (!amigo) { msg("No hay nadie con el nombre de usuario «" + esc(u) + "»."); return; }
+      comparar(mio.data, amigo, await notasDe(ME.id), await notasDe(amigo.user_id), true);
+    } catch (e) {
+      msg("No se pudo cargar la comparación: " + esc(hint(e)));
+    }
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>
