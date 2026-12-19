@@ -1731,7 +1731,7 @@
     "id": "theapothecarydiaries",
     "titulo": "The Apothecary Diaries",
     "descripcion": "Maomao, una boticaria vendida como criada al palacio imperial que resuelve sus misterios con venenos y medicinas, del arco «El palacio interior» hasta «Rumbo a la capital del oeste».",
-    "animeTotal": 55,
+    "animeTotal": 60,
     "mangaTotal": 0,
     "enEmision": true,
     "temporadas": 4,

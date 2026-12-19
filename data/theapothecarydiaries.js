@@ -7,8 +7,8 @@ registrarSerie({
     claro:  { accent: "#2b8a6e", accentRgb: "43, 138, 110", accentDeep: "#174d3d", accent2: "#c92a2a", onAccent: "#ffffff" },
     oscuro: { accent: "#63d3ae", accentRgb: "99, 211, 174", accentDeep: "#2b8a6e", accent2: "#ff8787", onAccent: "#06180f" }
   },
-  animeTotal: 55,    // 48 + 7 de la temporada 3 (en emisión, a 13-11-2026); la web lo amplía sola con «emision»
-  // En emisión: temporada 3 (parte 1 desde el 49, parte 2 en abril de 2027 desde el 61). La web pregunta a AniList cuántos van
+  animeTotal: 60,    // 48 + 12 de la parte 1 de la temporada 3 (terminó el 18-12-2026); la parte 2 (abril de 2027) la amplía sola «emision»
+  // En emisión: temporada 3 (parte 1 = 49–60 ya emitida, parte 2 en abril de 2027 desde el 61). La web pregunta a AniList cuántos van
   emision: [{ anilistId: 195516, desde: 49 }, { anilistId: 200927, desde: 61 }],
   mangaTotal: 0,     // viene de una novela ligera; los dos mangas son adaptaciones
   // [nombre, desde, hasta, relleno (0/1), null, null]
@@ -18,7 +18,7 @@ registrarSerie({
     ["Lakan y la Casa Verdigris", 18, 24, 0, null, null],
     ["La caravana y la emperatriz viuda", 25, 36, 0, null, null],
     ["El clan Shi", 37, 48, 0, null, null],
-    ["Rumbo a la capital del oeste (en emisión)", 49, 55, 0, null, null]
+    ["Rumbo a la capital del oeste (en emisión)", 49, 60, 0, null, null]
   ],
   relleno: [],
   // Películas en orden de visionado: despues = capítulo del anime tras el que conviene verla (0 = antes del 1)
