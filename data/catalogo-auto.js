@@ -972,7 +972,7 @@
     "titulo": "Blue Lock",
     "descripcion": "Yoichi Isagi y 300 delanteros encerrados en Blue Lock para crear al goleador más egoísta del mundo, de la primera selección hasta el partido contra la selección sub-20.",
     "animeTotal": 38,
-    "mangaTotal": 371,
+    "mangaTotal": 372,
     "temporadas": 3,
     "anilistId": 137822,
     "tema": {

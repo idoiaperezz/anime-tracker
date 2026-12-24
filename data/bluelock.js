@@ -7,7 +7,7 @@ registrarSerie({
     oscuro: { accent: "#4d9bff", accentRgb: "77, 155, 255", accentDeep: "#1d4ed8", accent2: "#5ee7f5", onAccent: "#020a1a" }
   },
   animeTotal: 38,   // 24 (T1) + 14 (T2, vs. U-20 Japan); la T3 (Neo Egoist League) no se había emitido a noviembre de 2026
-  mangaTotal: 371,  // último capítulo confirmado: 371 (8-12-2026; Wikipedia y Otakukart; puede haber salido alguno más, aproximado); 41 tomos, el 41 salió el 17-11-2026
+  mangaTotal: 372,  // último capítulo confirmado: 372 (22-12-2026 según Otakukart; lo lista Wikipedia; fecha aproximada, puede haber salido alguno más); 41 tomos, el 41 salió el 17-11-2026
   // [nombre, desde, hasta, relleno (0/1), manga desde, manga hasta, (fin en la rejilla del manga si no hay equivalencia)]
   arcos: [
     // Temporada 1
@@ -21,7 +21,7 @@ registrarSerie({
   // Parte del manga que la serie de TV no adapta
   soloManga: [
     ["Neo Egoist League (T3 anunciada, aún sin emitir)", null, null, 0, 150, 302],
-    ["Mundial sub-20 (aún sin anime)", null, null, 0, 303, 371]
+    ["Mundial sub-20 (aún sin anime)", null, null, 0, 303, 372]
   ],
   // Sin relleno (Anime Filler List y Anime Filler Guide)
   relleno: [],
