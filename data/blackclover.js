@@ -2,8 +2,7 @@
 registrarSerie({
   id: "blackclover",
   // [nombre, desde, hasta, relleno (0/1), manga desde, manga hasta, (fin en la rejilla del manga si no hay equivalencia)]
-  // En emisión: temporada 2 (su capítulo 1 es aquí el 171). La web pregunta a AniList cuántos van
-  emision: [{ anilistId: 195604, desde: 171 }],
+  // Temporada 2 (caps. 171-183) terminada el 26-12-2026. Cuando se anuncie la Final Season (AniList 221654), añadir emision: [{ anilistId: 221654, desde: 184 }]
   arcos: [
     ["Magic Knights Entrance", 1, 13, 0, 1, 10],
     ["Dungeon Exploration", 14, 19, 0, 11, 21],
@@ -14,7 +13,7 @@ registrarSerie({
     ["Royal Knights", 66, 93, 0, 102, 146],
     ["Elf Reincarnation", 94, 157, 0, 147, 228],
     ["Heart Kingdom Joint Struggle", 158, 167, 0, 229, 260],
-    ["Spade Kingdom Raid", 168, 176, 0, 261, null, 331]
+    ["Spade Kingdom Raid", 168, 183, 0, 261, null, 331]
   ],
   // Arcos que solo existen en el manga (sin anime todavía)
   soloManga: [
@@ -26,5 +25,5 @@ registrarSerie({
   peliculas: [
     { titulo: "Black Clover: La espada del Rey Mago", anio: 2023, despues: 170, tipo: "no-canon", nota: "Historia original supervisada por Tabata. Transcurre entre los caps. 157 y 158 (antes de Heart Kingdom), pero destripa los últimos capítulos de la primera temporada, así que las guías recomiendan verla tras el 170." }
   ],
-  nota: "Incluye el anime hasta el capítulo 176 (la temporada 2 empezó en octubre de 2026 y sigue en emisión) y el manga completo (392 capítulos). Los títulos de los arcos van en su versión original: no hay títulos oficiales en español. Los episodios de relleno salen de Anime Filler List. Las equivalencias entre anime y manga son aproximadas: se reparten de forma uniforme dentro de cada arco, sin contar el relleno."
+  nota: "Incluye el anime hasta el capítulo 183 (la temporada 2 se emitió de octubre a diciembre de 2026; la Final Season está anunciada sin fecha) y el manga completo (392 capítulos). Los títulos de los arcos van en su versión original: no hay títulos oficiales en español. Los episodios de relleno salen de Anime Filler List. Los capítulos 177-183 (temporada 2) se han añadido al arco «Spade Kingdom Raid» sin poder confirmar en 3 fuentes hasta qué capítulo del manga llegan: su equivalencia con el manga es aproximada. Las equivalencias entre anime y manga son aproximadas: se reparten de forma uniforme dentro de cada arco, sin contar el relleno."
 });

@@ -44,8 +44,7 @@ var CATALOGO = [
     id: "blackclover",
     titulo: "Black Clover",
     descripcion: "Asta y Yuno, dos huérfanos que sueñan con ser el Rey Mago, del arco «Magic Knights Entrance» hasta «Spade Kingdom Raid».",
-    animeTotal: 176, mangaTotal: 392, enEmision: true,
-    emision: [{ anilistId: 195604, desde: 171 }], // temporada 2: la web pregunta a AniList cuántos capítulos van
+    animeTotal: 183, mangaTotal: 392, // temporada 2 terminada el 26-12-2026 (13 caps.); la Final Season aún no tiene fecha
     banner: "blackclover-banner.jpg",
     bannerAlt: "Black Clover: Asta, Yuno y los Toros Negros",
     icono: "blackclover-icon.png",
